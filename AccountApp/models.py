@@ -17,6 +17,13 @@ class Specialty(models.Model):
     name = models.CharField(max_length=255)
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        verbose_name="Specialty"
+        verbose_name_plural="Specialities"
+
+    def __str__(self):
+         return self.name
  
 
 class Doctor(User):
@@ -29,11 +36,16 @@ class Doctor(User):
         related_name='doctors',
         
     )
+    class Meta:
+            verbose_name="Doctor"
+            verbose_name_plural="Doctors"
 def validate_birth_date(v):
     if v>= timezone.localdate():
         raise ValidationError(
             "La date de naissance n'est pas valide"
         )
+    
+     
 
 class Patient(User):
     national_id = models.CharField(max_length=8,unique=True, validators=[
@@ -47,3 +59,8 @@ class Patient(User):
     birth_date = models.DateField(validators=[validate_birth_date])
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+            verbose_name="Patient"
+            verbose_name_plural="Patients"
+     
