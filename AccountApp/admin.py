@@ -1,18 +1,27 @@
 from django.contrib import admin
 from .models import *
 from AppointmentApp.models import Appointment
-# Register your models here.
+
 admin.site.register(User)
 
-#class AppointmenStacked(admin.TabularInLine):
+
 class AppointmentStacked(admin.StackedInline):
-    model=Appointment
-    extra=1
+    model = Appointment
+    extra = 1
+
+
 class DoctorPersoClass(admin.ModelAdmin):
-    
-    inlines=[AppointmentStacked,]
+    inlines = [AppointmentStacked]
 
-admin.site.register(Doctor,DoctorPersoClass)
-admin.site.register(Patient)
+    def get_readonly_fields(self, request, obj=None):
+        return ("license_number",) if obj else ()
+
+
+class PatientPersoClass(admin.ModelAdmin):
+    def get_readonly_fields(self, request, obj=None):
+        return ("national_id",) if obj else ()
+
+
+admin.site.register(Doctor, DoctorPersoClass)
+admin.site.register(Patient, PatientPersoClass)
 admin.site.register(Specialty)
-

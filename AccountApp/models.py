@@ -28,7 +28,7 @@ class Specialty(models.Model):
 
 class Doctor(User):
     license_number = models.CharField(max_length=6,unique=True,validators=[MinLengthValidator(6),MaxLengthValidator(6)])
-    phone = models.CharField(max_length=8)
+    phone = models.CharField(max_length=8, validators=[number_validator])
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
     specialties = models.ManyToManyField(
